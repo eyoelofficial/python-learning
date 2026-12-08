@@ -12,47 +12,30 @@ def get_weather_data():
 
 weather_info = get_weather_data()
 
-if weather_info:
-    print(f"address: {weather_info['address']}")
-    for data in weather_info['days']:
-        print(len(data))
-        datetime_value = data['datetime']
-        print(datetime_value)
-        tempmax_value = data['tempmax']
-        print(tempmax_value)
-        tempmin_value = data['tempmin']
-        print(tempmin_value)
-        temp_value = data['temp']
-        print(temp_value)
-        feelslikemax_value = data['feelslikemax']
-        print(feelslikemax_value)
-        feelslikemin_value = data['feelslikemin']
-        print(feelslikemin_value)
-        feelslike_value = data['feelslike']
-        print(feelslike_value)
-        humidity_value = data['humidity']
-        print(humidity_value)
-        precip_value = data['precip']
-        print(precip_value)
-        precipprob_value = data['precipprob']
-        print(precipprob_value)
-        snowdepth_value = data['snowdepth']
-        print(snowdepth_value)
-        windgust_value = data['windgust']
-        print(windgust_value)
-        windspeed_value = data['windspeed']
-        print(windspeed_value)
-        winddir_value = data['winddir']
-        print(winddir_value)
-        pressure_value = data['pressure']
-        print(pressure_value)
-        cloudcover_value = data['cloudcover']
-        print(cloudcover_value)
-        visibility_value = data['visibility']
-        print(visibility_value)
-        conditions_value = data['conditions']
-        print(conditions_value)
-        icon_value = data['icon']
-        print(icon_value)
-else:
-    print("fuck")
+def sql_weather_info():
+    if weather_info:
+        recoreds = []
+        for data in weather_info['days']:
+            datetime_value = data['datetime']
+            tempmax_value = data['tempmax']
+            tempmin_value = data['tempmin']
+            temp_value = data['temp']
+            feelslikemax_value = data['feelslikemax']
+            feelslikemax_value = data['feelslikemin']
+            feelslike_value = data['feelslike']
+            humidity_value = data['humidity']
+            precip_value = data['precip']
+            precipprob_value = data['precipprob']
+            snowdepth_value = data['snowdepth']
+            windgust_value = data['windgust']
+            windspeed_value = data['windspeed']
+            winddir_value = data['winddir']
+            pressure_value = data['pressure']
+            cloudcover_value = data['cloudcover']
+            visibility_value = data['visibility']
+            conditions_value = data['conditions']
+            icon_value = data['icon']
+            list_of_info = [datetime_value, tempmax_value, tempmin_value, temp_value, feelslikemax_value, feelslikemax_value, feelslike_value, humidity_value, precip_value, precipprob_value, snowdepth_value, windgust_value, windspeed_value, winddir_value, pressure_value, cloudcover_value, visibility_value, conditions_value, icon_value]
+            recoreds.append(list_of_info)
+    return recoreds  
+weather_row = sql_weather_info()
