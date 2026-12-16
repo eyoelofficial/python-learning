@@ -1,0 +1,21 @@
+import pandas as pd
+from pathlib import Path
+
+path = Path.home() / "OneDrive" / "Desktop" / "tick_data" / "NVDA_us_stocks_1m_2025-01-01_2026-01-01.csv"
+df = pd.read_csv(path)
+
+def skip():
+    raw_cols = ["Open", "High", "Low", "Close"]
+    clean_cols = ["open", "high", "low", "close"]
+
+    for raw, clean in zip(raw_cols, clean_cols):
+        print(f"{raw} -> {clean}")
+
+    cols = ["open", "high", "low", "close"]
+    thresholds = [100.0, 105.0, 99.0, 102.5]
+
+    for idx,col in enumerate(cols, start=5):
+        print(f"{idx}: {col}")
+
+    for col,thresh in zip(cols,thresholds):
+        print(f"{col}->{thresh}")
