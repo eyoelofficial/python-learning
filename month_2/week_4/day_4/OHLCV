@@ -1,0 +1,10 @@
+rule 1
+if morthere than 5% of the data is mising raise a CorraptedMarketDataError and stop
+else clean them
+rule 2
+non strict: if row is duplicated keep the last row(the last duplicated row. eg if 3 rows are duplicated keep the 3rd row)
+strict: raise CorraptedMarketDataError if row is duplicated
+rule 3
+when volume = 0 there are 2 options
+1. drop
+2. keep + flag: df["is_zero_volume"] = df["volume"] == 0
