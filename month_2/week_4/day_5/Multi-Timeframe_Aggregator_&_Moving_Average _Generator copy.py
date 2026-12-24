@@ -16,7 +16,7 @@ def resample(df: pd.DataFrame, tf: str):
         try:
             rule = TIMEFRAME[tf]
             return df.resample(rule).agg(AGG_RULES).dropna(subset=["open","high","low","close"])
-        except: raise TypeError(f"Unsupported timeframe: {tf}")
+        except: raise ValueError(f"Unsupported timeframe: {tf}")
              
             
 

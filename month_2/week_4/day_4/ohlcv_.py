@@ -58,8 +58,8 @@ class CorruptedMarketDataError(ValueError):
 
 if __name__ == "__main__":
     base_dir = Path.home() / "OneDrive" / "Desktop" / "tick_data" 
-    input_file = base_dir / "NVDA_us_stocks_1m_2025-01-01_2026-01-01.parquet"
-    output_file = base_dir / "Cleaned_market_data_.csv"
+    input_file = base_dir / "AAPL_us_stocks_1m_2025-01-01_2026-01-01.parquet"
+    output_file = base_dir / "AAPL_Cleaned_market_data_.csv"
 
 
     cleaned = CorruptedMarketDataError(input_file, output_file)
