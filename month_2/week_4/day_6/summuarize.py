@@ -38,9 +38,4 @@ if __name__ == "__main__":
 
     print(counts)
     print(buckets["AAPL"][0])
-
-
-
-        
-    #print(f" returns: {len(rets)} \n vol: {vol} \n aapl: {aapl}")
     
