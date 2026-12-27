@@ -39,5 +39,4 @@ if __name__ == "__main__":
 
     df_output = combine(df_nvda, df_appl)
 
-    if export(df_output, output_dir):
-        print("worked")
+    export(df_output, output_dir)
